@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do Migrante SP</title>
+<meta name="claude:search" content="Guia multilíngue para migrantes e refugiados em São Paulo, com serviços gratuitos de acolhimento, documentos, saúde, trabalho e números de emergência. O visitante escolhe o idioma (português, espanhol, inglês ou francês) e vê cartões com endereço, telefone e site de cada serviço. Visual de placa de sinalização azul com destaques amarelos, pensado para leitura rápida no celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, direto, acolhedor; leitura rápida no celular dentro de um carro
+   IDEA: placa de sinalização / painel de orientação de rodoviária
+   PICTURE: placa grande "Precisa de ajuda?" com seta, nos 4 idiomas
+   COLOUR and TYPE: azul-sinalização dominante, branco, amarelo de destaque; Atkinson Hyperlegible
+   LAYOUT: placa no topo, seletor de idioma, cartões de serviço em uma coluna/grade */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0a1530);--ink:light-dark(#0d1b3d,#eef2fb);--sign:#0f3d91;--sign2:#0a2c6b;--yel:#ffc928;--card:light-dark(#ffffff,#13224a);--line:light-dark(#d5dcec,#24366a);--mute:light-dark(#4a5778,#a9b6d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sign);color:#fff;padding:clamp(24px,4vw,48px) 0 clamp(28px,4vw,52px);border-bottom:10px solid var(--yel)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.plate{background:var(--sign2);border:4px solid #fff;border-radius:18px;padding:22px 24px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.plate p{margin:0;font-weight:700;font-size:clamp(22px,3.4vw,34px);line-height:1.15}
+.plate p+p{margin-top:10px;padding-top:10px;border-top:2px solid rgba(255,255,255,.25)}
+.plate .arrow{color:var(--yel)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.lead{font-size:18px;margin:0 0 20px;max-width:34em;color:#dfe7fb}
+.free{display:inline-block;background:var(--yel);color:#0d1b3d;font-weight:700;padding:6px 14px;border-radius:999px}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.langs button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:var(--sign)}
+.langs button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.plate{order:-1}}
+</style>
+<header class="top">
+  <div class="wrap hero">
+    <div>
+      <h1 id="t-title">Guia do Migrante em São Paulo</h1>
+      <p class="lead" id="t-lead"></p>
+      <span class="free" id="t-free"></span>
+      <div class="langs" role="group" aria-label="Idioma / Language">
+        <button data-l="pt">Português</button>
+        <button data-l="es">Español</button>
+        <button data-l="en">English</button>
+        <button data-l="fr">Français</button>
+      </div>
+    </div>
+    <div class="plate" aria-hidden="true">
+      <p><span class="arrow">➜</span> Precisa de ajuda?</p>
+      <p><span class="arrow">➜</span> ¿Necesita ayuda?</p>
+      <p><span class="arrow">➜</span> Need help?</p>
+      <p><span class="arrow">➜</span> Besoin d'aide ?</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec{padding:clamp(28px,4vw,52px) 0 0}
+.sec h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.sec h2::before{content:"";width:14px;height:14px;background:var(--yel);border:3px solid var(--sign);border-radius:3px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.card h3{margin:0 0 2px;font-size:20px;line-height:1.2}
+.kind{font-size:14px;color:var(--mute);margin:0 0 8px}
+.card p{margin:0 0 10px}
+.info{list-style:none;padding:0;margin:0;font-size:16px}
+.info li{padding:6px 0;border-top:1px dashed var(--line);overflow-wrap:anywhere}
+.info b{display:inline-block;min-width:6.2em}
+.info a{font-weight:700;text-decoration-color:var(--yel);text-decoration-thickness:3px;text-underline-offset:3px}
+</style>
+<main class="wrap">
+  <section class="sec"><h2 id="t-h-help"></h2><div class="grid" id="help"></div></section>
+  <section class="sec"><h2 id="t-h-docs"></h2><div class="grid" id="docs"></div></section>
+</main>
+
+<style>
+.sos{margin-top:clamp(28px,4vw,52px);background:var(--sign);color:#fff;padding:clamp(24px,4vw,40px) 0}
+.sos h2{margin:0 0 14px;font-size:clamp(24px,3vw,32px)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.num{border:3px solid #fff;border-radius:12px;padding:12px 14px}
+.num strong{display:block;font-size:clamp(32px,5vw,44px);line-height:1;color:var(--yel)}
+.num span{font-size:16px}
+footer{padding:22px 0 36px;font-size:14px;color:var(--mute)}
+</style>
+<section class="sos"><div class="wrap"><h2 id="t-h-sos"></h2><div class="nums" id="sos"></div></div></section>
+<footer class="wrap" id="t-foot"></footer>
+
+<script>
+{
+const T={
+pt:{title:"Guia do Migrante em São Paulo",lead:"Onde buscar ajuda com documentos, saúde, trabalho, português e acolhimento. Escolha o seu idioma.",free:"Todos os serviços são gratuitos",hHelp:"Onde buscar ajuda",hDocs:"Documentos e saúde",hSos:"Emergência — ligue grátis",addr:"Endereço",phone:"Telefone",site:"Site",email:"E-mail",foot:"Guia criado por Luis Guilherme da Cruz Matos, motorista de aplicativo e estudante de Análise e Desenvolvimento de Sistemas (FAM), como ação de extensão. Informações conferidas em dezembro de 2026. Antes de ir, confirme horários no site de cada instituição.",
+help:[["CRAI Oriana Jara","Prefeitura de São Paulo (serviço público)","Centro de Referência e Atendimento para Imigrantes. Atendimento em vários idiomas: regularização de documentos, serviço social, psicologia e orientação jurídica."],
+["Missão Paz","Organização social","Casa do Migrante (acolhida), ajuda com documentos, atendimento jurídico, trabalho, saúde, serviço social e curso de português."],
+["Cáritas São Paulo","Centro de Referência para Refugiados","Para refugiados e solicitantes de refúgio: proteção, assistência, integração e saúde mental. Parceira da ONU (ACNUR)."],
+["ADUS","ONG para refugiados","Integração social, econômica e cultural de refugiados, com cursos de português."],
+["Ajuda ACNUR","Agência da ONU para Refugiados","Informações sobre direitos e serviços no Brasil, em vários idiomas."]],
+docs:[["CPF","Receita Federal","Número usado para trabalhar, abrir conta e usar serviços. Pode ser pedido online. Se tiver dificuldade, procure o CRAI, a Missão Paz ou a Cáritas."],
+["Carteira de Trabalho Digital","Governo Federal","Aplicativo gratuito para o celular. Você precisa do CPF para usar."],
+["SUS — saúde pública","Unidades Básicas de Saúde (UBS)","Todas as pessoas no Brasil têm direito ao SUS, inclusive migrantes. Procure a UBS mais perto da sua casa."]],
+sos:[["192","Ambulância (SAMU)"],["190","Polícia"],["193","Bombeiros"],["100","Disque Direitos Humanos"]]},
+es:{title:"Guía del Migrante en São Paulo",lead:"Dónde buscar ayuda con documentos, salud, trabajo, portugués y acogida. Elija su idioma.",free:"Todos los servicios son gratuitos",hHelp:"Dónde buscar ayuda",hDocs:"Documentos y salud",hSos:"Emergencia — llamada gratis",addr:"Dirección",phone:"Teléfono",site:"Sitio web",email:"Correo",foot:"Guía creada por Luis Guilherme da Cruz Matos, conductor de aplicación y estudiante de Análisis y Desarrollo de Sistemas (FAM), como acción de extensión universitaria. Información revisada en diciembre de 2026. Antes de ir, confirme horarios en el sitio de cada institución.",
+help:[["CRAI Oriana Jara","Alcaldía de São Paulo (servicio público)","Centro de Referencia y Atención para Inmigrantes. Atención en varios idiomas: regularización de documentos, servicio social, psicología y orientación jurídica."],
+["Missão Paz","Organización social","Casa del Migrante (acogida), ayuda con documentos, atención jurídica, trabajo, salud, servicio social y curso de portugués."],
+["Cáritas São Paulo","Centro de Referencia para Refugiados","Para refugiados y solicitantes de refugio: protección, asistencia, integración y salud mental. Socia de la ONU (ACNUR)."],
+["ADUS","ONG para refugiados","Integración social, económica y cultural de refugiados, con cursos de portugués."],
+["Ayuda ACNUR","Agencia de la ONU para los Refugiados","Información sobre derechos y servicios en Brasil, en varios idiomas."]],
+docs:[["CPF","Receita Federal","Número que se usa para trabajar, abrir cuenta y usar servicios. Se puede pedir en línea. Si tiene dificultad, busque el CRAI, Missão Paz o Cáritas."],
+["Carteira de Trabalho Digital","Gobierno Federal","Aplicación gratuita para el celular. Necesita el CPF para usarla."],
+["SUS — salud pública","Unidades Básicas de Salud (UBS)","Todas las personas en Brasil tienen derecho al SUS, incluidos los migrantes. Busque la UBS más cercana a su casa."]],
+sos:[["192","Ambulancia (SAMU)"],["190","Policía"],["193","Bomberos"],["100","Derechos Humanos"]]},
+en:{title:"Migrant Guide to São Paulo",lead:"Where to get help with documents, health, work, Portuguese classes and shelter. Choose your language.",free:"All services are free",hHelp:"Where to get help",hDocs:"Documents and health",hSos:"Emergency — free calls",addr:"Address",phone:"Phone",site:"Website",email:"Email",foot:"Guide made by Luis Guilherme da Cruz Matos, rideshare driver and Systems Analysis and Development student (FAM), as a university outreach project. Information checked in December 2026. Before you go, confirm opening hours on each organization's website.",
+help:[["CRAI Oriana Jara","São Paulo City Hall (public service)","Reference and Service Center for Immigrants. Help in several languages: legal status and documents, social work, psychology and legal guidance."],
+["Missão Paz","Non-profit organization","Migrant House (shelter), help with documents, legal aid, jobs, health, social work and Portuguese classes."],
+["Cáritas São Paulo","Reference Center for Refugees","For refugees and asylum seekers: protection, assistance, integration and mental health. UN partner (UNHCR)."],
+["ADUS","NGO for refugees","Social, economic and cultural integration of refugees, with Portuguese classes."],
+["UNHCR Help","UN Refugee Agency","Information about rights and services in Brazil, in several languages."]],
+docs:[["CPF","Federal Revenue (Receita Federal)","Tax number used to work, open a bank account and access services. You can apply online. If you have trouble, go to CRAI, Missão Paz or Cáritas."],
+["Digital Work Card","Federal Government","Free mobile app (Carteira de Trabalho Digital). You need a CPF to use it."],
+["SUS — public health","Basic Health Units (UBS)","Everyone in Brazil has the right to SUS, including migrants. Go to the UBS closest to your home."]],
+sos:[["192","Ambulance (SAMU)"],["190","Police"],["193","Fire department"],["100","Human Rights hotline"]]},
+fr:{title:"Guide du Migrant à São Paulo",lead:"Où trouver de l'aide pour les documents, la santé, le travail, le portugais et l'accueil. Choisissez votre langue.",free:"Tous les services sont gratuits",hHelp:"Où trouver de l'aide",hDocs:"Documents et santé",hSos:"Urgence — appel gratuit",addr:"Adresse",phone:"Téléphone",site:"Site",email:"E-mail",foot:"Guide créé par Luis Guilherme da Cruz Matos, chauffeur VTC et étudiant en Analyse et Développement de Systèmes (FAM), dans le cadre d'une action d'extension universitaire. Informations vérifiées en décembre 2026. Avant de vous déplacer, vérifiez les horaires sur le site de chaque institution.",
+help:[["CRAI Oriana Jara","Mairie de São Paulo (service public)","Centre de Référence et d'Accueil pour Immigrants. Accueil en plusieurs langues : régularisation des documents, service social, psychologie et conseil juridique."],
+["Missão Paz","Organisation sociale","Maison du Migrant (hébergement), aide aux documents, conseil juridique, emploi, santé, service social et cours de portugais."],
+["Cáritas São Paulo","Centre de Référence pour Réfugiés","Pour réfugiés et demandeurs d'asile : protection, assistance, intégration et santé mentale. Partenaire de l'ONU (HCR)."],
+["ADUS","ONG pour réfugiés","Intégration sociale, économique et culturelle des réfugiés, avec des cours de portugais."],
+["Aide HCR","Agence des Nations Unies pour les réfugiés","Informations sur les droits et les services au Brésil, en plusieurs langues."]],
+docs:[["CPF","Receita Federal","Numéro utilisé pour travailler, ouvrir un compte et accéder aux services. La demande peut se faire en ligne. En cas de difficulté, allez au CRAI, à Missão Paz ou à Cáritas."],
+["Carte de Travail Numérique","Gouvernement Fédéral","Application gratuite pour téléphone (Carteira de Trabalho Digital). Il faut le CPF pour l'utiliser."],
+["SUS — santé publique","Unités de Santé de Base (UBS)","Toute personne au Brésil a droit au SUS, y compris les migrants. Allez à l'UBS la plus proche de chez vous."]],
+sos:[["192","Ambulance (SAMU)"],["190","Police"],["193","Pompiers"],["100","Droits de l'Homme"]]}};
+
+const HELP=[
+ {addr:"Rua Major Diogo, 834 — Bela Vista",site:"https://prefeitura.sp.gov.br/web/imigrantes_e_trabalho_decente/crai"},
+ {addr:"Rua Glicério, 225 — Liberdade",phone:"(11) 3340-6950",email:"contato@missaonspaz.org",site:"https://www.missaonspaz.org"},
+ {site:"https://www.caritassp.org.br"},
+ {site:"https://www.adus.org.br"},
+ {site:"https://help.unhcr.org/brazil"}];
+const DOCS=[{site:"https://www.gov.br/pt-br/servicos/inscrever-no-cpf"},{},{}];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short=u=>u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
+const card=(t,x,L)=>`<article class="card"><h3>${esc(t[0])}</h3><p class="kind">${esc(t[1])}</p><p>${esc(t[2])}</p>`+
+ ((x.addr||x.phone||x.email||x.site)?`<ul class="info">`+
+ (x.addr?`<li><b>${L.addr}</b> ${esc(x.addr)}</li>`:"")+
+ (x.phone?`<li><b>${L.phone}</b> <a href="tel:+551133406950">${esc(x.phone)}</a></li>`:"")+
+ (x.email?`<li><b>${L.email}</b> ${esc(x.email)}</li>`:"")+
+ (x.site?`<li><b>${L.site}</b> <a href="${esc(x.site)}" target="_blank" rel="noopener">${esc(short(x.site))}</a></li>`:"")+
+ `</ul>`:"")+`</article>`;
+
+const $=id=>document.getElementById(id);
+function render(l){
+ const L=T[l]||T.pt;
+ document.documentElement.lang=l==="pt"?"pt-BR":l;
+ document.title=L.title;
+ $("t-title").textContent=L.title;$("t-lead").textContent=L.lead;$("t-free").textContent=L.free;
+ $("t-h-help").textContent=L.hHelp;$("t-h-docs").textContent=L.hDocs;$("t-h-sos").textContent=L.hSos;$("t-foot").textContent=L.foot;
+ $("help").innerHTML=L.help.map((t,i)=>card(t,HELP[i],L)).join("");
+ $("docs").innerHTML=L.docs.map((t,i)=>card(t,DOCS[i],L)).join("");
+ $("sos").innerHTML=L.sos.map(n=>`<div class="num"><strong>${n[0]}</strong><span>${esc(n[1])}</span></div>`).join("");
+ document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ try{localStorage.setItem("guia-lang",l)}catch(e){}
+}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.l)));
+let start="pt";
+try{start=localStorage.getItem("guia-lang")||""}catch(e){start=""}
+if(!T[start]){const n=(navigator.language||"pt").slice(0,2);start=T[n]?n:"pt"}
+render(start);
+}
+</script>
+</body>
+</html>
